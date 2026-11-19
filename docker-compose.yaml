@@ -1,0 +1,16 @@
+services:
+    jupiter_notebook:
+        image: jupiter_notebook_image:1
+        container_name: jupiter_notebook
+        build:
+            context: .
+            dockerfile: Dockerfile
+        volumes:
+            - ./:/app
+        ports:
+            - "8888:8888"
+        command: "jupyter notebook --ip=0.0.0.0 --no-browser --allow-root"
+
+#volumes:
+    #jupiter_notebook_storage:
+        #driver: local
